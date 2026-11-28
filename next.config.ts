@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // 全站都是构建期生成的静态页，用不到 Cache Components
   turbopack: {
     rules: {
       "*.css": {

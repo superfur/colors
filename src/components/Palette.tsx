@@ -211,13 +211,14 @@ export default function Palette({ colors, meta, labels, sets, langs }: Props) {
                 {color.alt}
               </p>
             )}
+            {color.local && <p className="local">{color.local}</p>}
             {hexButton("hex hex-wide")}
           </div>
         </div>
 
         <footer className="about">
           {color.note && (
-            <p className="note" lang={meta.lang}>
+            <p className="note" lang={color.noteLang}>
               {color.note}
             </p>
           )}
@@ -238,6 +239,7 @@ export default function Palette({ colors, meta, labels, sets, langs }: Props) {
                 className="chip"
                 aria-current={i === index ? "true" : undefined}
                 aria-label={`${c.name} ${c.hex}`}
+                title={c.local}
                 onClick={() => select(i)}
               >
                 <span className="chip-bar" style={{ background: c.hex }} />

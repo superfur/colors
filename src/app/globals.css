@@ -2,10 +2,10 @@
 
 /* 字体：拉丁字母统一用 Cormorant，汉字 / 假名 / 谚文按语言换对应的宋体 */
 :root {
-  --serif-zh: var(--font-latin), var(--font-sc), "Songti SC", "Source Han Serif SC", serif;
-  --serif-ja: var(--font-latin), var(--font-jp), "Hiragino Mincho ProN", "Yu Mincho", serif;
-  --serif-ko: var(--font-latin), var(--font-kr), "AppleMyungjo", "Nanum Myeongjo", serif;
-  --serif-en: var(--font-latin), "Iowan Old Style", Georgia, serif;
+  --serif-zh: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "Source Han Serif SC", serif;
+  --serif-ja: "Cormorant Garamond", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --serif-ko: "Cormorant Garamond", "Noto Serif KR", "AppleMyungjo", "Nanum Myeongjo", serif;
+  --serif-en: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
@@ -315,6 +315,19 @@ button {
   margin-right: -0.3em;
   opacity: 0.8;
 }
+/* 当前界面语言下的译名 */
+.local {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-wrap: balance;
+}
+[data-vertical="false"] .local {
+  text-align: left;
+}
 .hex {
   position: relative;
   margin-top: 8px;
@@ -612,6 +625,23 @@ button {
     font-size: 12px;
     margin: 0;
   }
+  /* 竖排里译名成为色名左边的一行 */
+  .local {
+    margin: 0;
+    padding: 0 6px 0 0;
+    border-top: 0;
+    border-right: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    font-size: 14px;
+    text-align: start;
+    white-space: nowrap;
+  }
+  [data-vertical="false"] .local {
+    padding: 6px 0 0;
+    border-right: 0;
+    border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    font-size: 15px;
+    white-space: normal;
+  }
   .hex-wide {
     display: none;
   }
@@ -700,4 +730,33 @@ button {
   *::after {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---------- 根路径：跳转前（或没开脚本时）看到的入口 ---------- */
+
+.gate {
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 28px;
+  color: #f3efe8;
+}
+.gate h1 {
+  font-family: var(--serif-en);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  margin-right: -0.42em;
+}
+.gate nav {
+  display: flex;
+  gap: 22px;
+  font-size: 15px;
+}
+.gate a {
+  opacity: 0.7;
+}
+.gate a:hover {
+  opacity: 1;
 }

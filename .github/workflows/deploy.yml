@@ -1,0 +1,72 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run typecheck
+      - run: bun run build
+      # 静态导出后每种语言、每套色卡都应该有对应的页面
+      - name: 检查构建产物
+        run: |
+          for f in index.html 404.html zh/cn.html zh/jp.html ja/jp.html ko/kr.html en/west.html; do
+            test -s "out/$f" || { echo "缺少 out/$f"; exit 1; }
+          done
+
+  # 服务器在大陆，跨境传输很慢，所以不传构建产物：服务器自己从 GitHub 拉代码差异、
+  # 从 npmmirror 装依赖、在本机构建。这里只负责 SSH 过去触发 deploy/deploy.sh。
+  # 仓库变量 DEPLOY_ENABLED=true 且配置好 Secrets 之后才会执行。
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: 配置 SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host server
+            HostName $SSH_HOST
+            User $SSH_USER
+            Port $SSH_PORT
+            IdentityFile ~/.ssh/id_deploy
+            StrictHostKeyChecking yes
+            ServerAliveInterval 15
+            ConnectTimeout 20
+          EOF
+      - name: 服务器构建并切换（版本不对自动回滚）
+        run: ssh server "bash -s -- ${{ github.sha }}" < deploy/deploy.sh
+      - name: 清理密钥
+        if: always()
+        run: rm -f ~/.ssh/id_deploy

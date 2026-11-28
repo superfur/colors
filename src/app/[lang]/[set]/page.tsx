@@ -33,7 +33,7 @@ export default async function SetPage({ params }: PageProps<"/[lang]/[set]">) {
   const { lang, set } = await params;
   if (!isLocale(lang) || !isSetId(set)) notFound();
   const t = dicts[lang];
-  const colors = getColors(set);
+  const colors = getColors(set, lang);
 
   return (
     <Palette

@@ -1,0 +1,24 @@
+name: Bug report · 问题反馈
+description: Something on the site looks or behaves wrong. 页面显示或交互有问题。
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened · 发生了什么
+      description: What you did, what you expected, what you saw. A screenshot helps. 你做了什么、预期什么、实际看到什么，最好附截图。
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Page link · 页面链接
+      placeholder: "https://colors.septem.me/zh/cn#090"
+  - type: input
+    id: env
+    attributes:
+      label: Device and browser · 设备和浏览器
+      placeholder: "iPhone 16, Safari 19 / Windows 11, Chrome 142"
+    validations:
+      required: true

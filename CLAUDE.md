@@ -3,6 +3,8 @@
 世界传统色整合站点：把中国、日本、韩国、欧美的传统色名与色值放在一处浏览。线上域名 `colors.septem.me`。
 界面参照 nipponcolors.com 的布局思路（整屏底色随选中颜色变化、竖排色签、CMYK 圆环），代码和素材都是自己写的。
 
+开源项目（MIT），仓库 `superfur/colors`。面向用户和贡献者的文档是中英双语：`README.md`（英文）与 `README.zh-CN.md`（中文）内容要保持一致，改一个时另一个同步改；`CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`SECURITY.md` 和 `.github/` 下的模板是单文件双语。
+
 ## 技术栈
 
 Next.js 16（App Router，`output: "export"` 纯静态导出）+ React 19 + TypeScript + Tailwind 4，包管理用 bun，Node 版本见 `.nvmrc`。

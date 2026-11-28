@@ -1,0 +1,45 @@
+name: Data correction · 数据纠错
+description: A colour value, name, translation or description is wrong. 色值、色名、译名或释义有误。
+title: "[data] "
+labels: ["data"]
+body:
+  - type: dropdown
+    id: collection
+    attributes:
+      label: Collection · 色卡
+      options:
+        - China · 中国 (cn)
+        - Japan · 日本 (jp)
+        - Korea · 韩国 (kr)
+        - The West · 欧美 (west)
+    validations:
+      required: true
+  - type: input
+    id: color
+    attributes:
+      label: Colour · 颜色
+      description: Number and name, or the page link. 序号和色名，或页面链接。
+      placeholder: "101 黄橡 / https://colors.septem.me/en/jp#101"
+    validations:
+      required: true
+  - type: checkboxes
+    id: what
+    attributes:
+      label: What is wrong · 哪里有误
+      options:
+        - label: Colour value · 色值
+        - label: Original name or reading · 原文色名或读音
+        - label: Translated name · 译名
+        - label: Description · 释义
+  - type: textarea
+    id: correction
+    attributes:
+      label: Current and corrected · 现在的内容和应改成的内容
+      description: Say which language if it is a translation. 如果是译文，请注明是哪种语言。
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source · 出处
+      description: A book, standard, museum page or other reference. Required for colour values and factual claims. 书、标准、博物馆页面等。改色值或事实性内容时必填。
